@@ -79,7 +79,8 @@ const modelDisplay = effort ? `${model} ${effort}` : model;
 const currentDir = input.workspace?.current_dir ?? "";
 const projectDir = input.workspace?.project_dir ?? "";
 const ctxPct = Math.floor(input.context_window?.used_percentage ?? 0);
-const fivePct = Math.floor(input.rate_limits?.five_hour?.used_percentage ?? 0);
+const five = input.rate_limits?.five_hour;
+const fivePct = Math.floor(five?.used_percentage ?? 0);
 const weekPct = Math.floor(input.rate_limits?.seven_day?.used_percentage ?? 0);
 const weekReset = input.rate_limits?.seven_day?.resets_at ?? null;
 
@@ -94,8 +95,8 @@ const segments = [
   `${ICON.robo} ${modelDisplay}`,
   `${dirSymbol} ${dirName}${gitBranch}`,
   `ctx ${colorByPct(ctxPct)}${symbolByPct(ctxPct)} ${ctxPct}%${R}`,
-  `5h ${colorByPct(fivePct)}${symbolByPct(fivePct)} ${fivePct}%${R}`,
+  five && `5h ${colorByPct(fivePct)}${symbolByPct(fivePct)} ${fivePct}%${R}`,
   `7d ${colorByPct(weekPct)}${symbolByPct(weekPct)} ${weekPct}%${R} (~${weekResetDisplay})`,
 ];
 
-console.log(segments.join(" | "));
+console.log(segments.filter(Boolean).join(" | "));
