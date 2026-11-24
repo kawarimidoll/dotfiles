@@ -51,7 +51,7 @@ snippet = 'cage claude --append-system-prompt "${__CAGE_SANDBOX_NOTE}"'
 [[snippets]]
 name = "ha pr and review it with cage claude"
 trigger-pattern = '^hr(?<num>\d+)$'
-snippet = '''ha pr $num && eval "\$(direnv export zsh)" && cage claude --append-system-prompt "\${__CAGE_SANDBOX_NOTE}" '/review $num''''
+snippet = '''ha pr $num && direnv exec . cage claude --append-system-prompt "\${__CAGE_SANDBOX_NOTE}" '/review $num''''
 evaluate = true
 
 [[snippets]]
