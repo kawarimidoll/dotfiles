@@ -30,13 +30,17 @@ function eval_source {
   # Execute command and save output to cache file only if cache is missing or empty
   # 失敗・空出力をキャッシュすると、以後ずっと壊れた初期化が source され続けるため
   # 一時ファイルに書いて成功時だけ置き換える
+  # 再起動直後は複数シェルが同時にここへ来るため、一時ファイルは PID で分けて mv で
+  # 原子的に置き換える。zcompile の失敗は他シェルが先に .zwc を作った競合なので捨てる
   if [[ ! -s "$cache_file" ]]; then
-    if ! eval "$@" >| "$cache_file.tmp" || [[ ! -s "$cache_file.tmp" ]]; then
+    local tmp_file="$cache_file.$$"
+    if ! eval "$@" >| "$tmp_file" || [[ ! -s "$tmp_file" ]]; then
+      rm -f "$tmp_file"
       print -u2 "eval_source: '$*' failed or printed nothing; not cached"
       return 1
     fi
-    mv -f "$cache_file.tmp" "$cache_file"
-    zcompile "$cache_file"
+    mv -f "$tmp_file" "$cache_file"
+    zcompile "$cache_file" 2>/dev/null
   fi
 
   # Source the cached file
@@ -44,8 +48,10 @@ function eval_source {
 }
 
 nix_daemon_cache='/tmp/zsh_nix-daemon.cache'
+# 同時起動したシェルがコピー途中のファイルを source しないよう mv で置き換える
 if [[ ! -f "$nix_daemon_cache" ]]; then
-  cp '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' "$nix_daemon_cache"
+  cp '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' "$nix_daemon_cache.$$" &&
+    mv -f "$nix_daemon_cache.$$" "$nix_daemon_cache"
 fi
 source "$nix_daemon_cache"
 unset nix_daemon_cache
