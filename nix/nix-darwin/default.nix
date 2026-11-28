@@ -165,6 +165,12 @@ in
         ${asUser} /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
         # メニューバー項目 (CustomUserPreferences の controlcenter 設定) を反映する
         ${asUser} killall ControlCenter || true
+        # Spotlight は使わない。
+        # 検索のプライバシー除外は保護領域の plist にしかなく宣言的に書けないため、
+        # 選択的な除外ではなく全ボリュームのインデックスを止める
+        mdutil -i off -d -a > /dev/null || true
+        # 既存インデックスの削除。インデックス停止後は消す対象が無いだけなので毎回走っても問題ない
+        mdutil -E -a > /dev/null || true
       '';
     defaults = {
       NSGlobalDomain = {
