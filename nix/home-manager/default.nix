@@ -25,6 +25,7 @@ in
       allowUnfreePredicate =
         pkg:
         builtins.elem (lib.getName pkg) [
+          "1password-cli"
           "claude-code"
           "copilot-cli"
         ];
@@ -94,6 +95,7 @@ in
         nur.zabrze
         nur.zmx
 
+        _1password-cli
         act3
         agent-browser
         # ast-grep
