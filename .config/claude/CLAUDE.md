@@ -65,6 +65,17 @@
   - Use `stat -c '%a %U %n'` (BSD `stat -f '%Sf...'` fails).
   - Do not pass BSD-only flags to `ls` (e.g. `-O`).
 
+## Shell commands
+
+- One command, one job. Do not chain unrelated steps into a long one-liner: a
+  permission prompt for it cannot be judged at a glance, and one risky step
+  holds every harmless one hostage.
+- Ask for approval only where it is needed. Read with the dedicated tools
+  (Read, the search tools) instead of `cat` / `grep` pipelines, and keep
+  read-only inspection out of the same command as a write.
+- When a command does need approval, make it short enough to read in full:
+  the one action, on the one target.
+
 ## Tooling
 
 Default reflexes to override — reach for the right column, not the left.
