@@ -226,3 +226,19 @@ writeFileSync(
   "romtable.txt",
   Object.entries(result).map(([k, j]) => `${k}\t${j}`).join("\n"),
 );
+
+// kanaemi's romaji table has no "pending input" field, so `;k` -> `っ\tk`
+// becomes a bare `;` -> っ: an unmatched `;k` falls back to the longest match
+// `;` and replays `k`.
+const kanaemi = Object.entries(result).filter(([, j]) => !j.includes("\t"));
+kanaemi.push([";", "っ"]);
+// A leading `#` or `!` would read as a comment or a deletion.
+const escapeInput = (k: string) =>
+  k.replaceAll("\\", "\\\\").replace(/^[#!]/, "\\$&");
+writeFileSync(
+  "kanaemi-azik.tsv",
+  [
+    "# 変則 AZIK (etc/make_azik_table.ts)",
+    ...kanaemi.map(([k, j]) => `${escapeInput(k)}\t${j}`),
+  ].join("\n") + "\n",
+);
