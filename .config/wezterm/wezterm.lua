@@ -87,17 +87,25 @@ wezterm.on('format-tab-title', function(tab, _tabs, _panes, _config, _hover, max
   return result
 end)
 
+local scheme_light = 'tokyonight-day'
+local scheme_dark = 'Catppuccin Mocha'
+
 wezterm.on('window-config-reloaded', function(window, _pane)
   -- light scheme 'Papercolor Light (Gogh)', 'tokyonight-day'
   local overrides = window:get_config_overrides() or {}
-  local scheme_light = 'tokyonight-day'
-  local scheme_dark = 'Catppuccin Mocha'
   local scheme = window:get_appearance():find('Dark') and scheme_dark or scheme_light
   if overrides.color_scheme ~= scheme then
     overrides.color_scheme = scheme
     window:set_config_overrides(overrides)
   end
 end)
+
+local function scheme_for_appearance()
+  if wezterm.gui then
+    return wezterm.gui.get_appearance():find('Dark') and scheme_dark or scheme_light
+  end
+  return scheme_light -- mux-serverではGUIの外観がわからないのでライトに固定
+end
 
 return {
   check_for_updates = false,
@@ -111,6 +119,8 @@ return {
     'Symbols Nerd Font Mono',
   }),
   font_size = 18.0,
+
+  color_scheme = scheme_for_appearance(),
   -- color_schemeはon:window-config-reloadedで変更する
 
   window_decorations = 'INTEGRATED_BUTTONS|RESIZE',
