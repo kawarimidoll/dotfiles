@@ -26,10 +26,12 @@ presets:
       - "$CLAUDE_CONFIG_DIR"
       - "$HOME/.serena"
       - "$HOME/.agent-browser"
+      - "$HOME/.agent-desktop"
       - "$HOME/.browser-profile"
       - "$HOME/.codex"
       - "$HOME/.docker"
       - "$HOME/.local/state/sprout/"
+      - "$HOME/.local/state/terminal-browser-80cd2df1/"
       - "$HOME/.local/state/zmx/"
       - ".serena"
 
