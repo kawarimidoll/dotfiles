@@ -85,6 +85,7 @@ in
         llm-agents.terminal-browser
 
         nur.fff-mcp
+        nur.flow
         nur.ghost
         nur.jsmigemo
         nur.kakehashi
