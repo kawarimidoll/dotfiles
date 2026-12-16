@@ -112,7 +112,7 @@ keybind = super+home=scroll_to_top
 keybind = super+end=scroll_to_bottom
 keybind = super+page_up=scroll_page_up
 keybind = super+page_down=scroll_page_down
-keybind = super+up=scroll_page_lines:4
+keybind = super+up=scroll_page_lines:-4
 keybind = super+down=scroll_page_lines:4
 keybind = super+shift+up=scroll_page_fractional:-0.5
 keybind = super+shift+down=scroll_page_fractional:0.5
