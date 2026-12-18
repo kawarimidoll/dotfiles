@@ -100,3 +100,36 @@ const segments = [
 ];
 
 console.log(segments.filter(Boolean).join(" | "));
+
+// RunCat Neo Custom Metrics: https://github.com/runcat-dev/RunCatNeo/blob/main/docs/CustomMetricsSchema.md
+function pctMetric(title: string, limit?: { used_percentage?: number; resets_at?: number }) {
+  const pct = limit?.used_percentage;
+  if (pct == null) return null;
+  const reset = limit?.resets_at != null ? ` (~${formatRemaining(limit.resets_at)})` : "";
+  return { title, formattedValue: `${Math.floor(pct)}%${reset}`, normalizedValue: pct / 100 };
+}
+
+try {
+  const { homedir } = await import("node:os");
+  const { renameSync } = await import("node:fs");
+  const dir = process.env.CLAUDE_CONFIG_DIR ?? `${homedir()}/.claude`;
+  const out = `${dir}/runcat-usage.json`;
+  const tmp = `${out}.${process.pid}.tmp`;
+  const ctx = input.context_window;
+  await Bun.write(tmp, JSON.stringify({
+    title: "Claude Code",
+    symbol: "staroflife",
+    metricsBarValue: `${ctxPct}%`,
+    metrics: [
+      { title: "Model", formattedValue: modelDisplay || "Claude Code" },
+      pctMetric("Context", ctx),
+      pctMetric("5h", five),
+      pctMetric("7d", input.rate_limits?.seven_day),
+    ].filter(Boolean),
+    lastUpdatedDate: new Date().toISOString(),
+  }));
+  // Rename so RunCat never reads a half-written file.
+  renameSync(tmp, out);
+} catch {
+  // The statusline must render even if the snapshot cannot be written.
+}
