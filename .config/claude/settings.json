@@ -424,6 +424,14 @@
       {
         "hooks": [
           {
+            "command": "~/dotfiles/.config/claude/hooks/ja-guard.sh",
+            "type": "command"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
             "async": true,
             "command": "\"/Users/kawarimidoll/.nix-profile/bin/node\" \"/Applications/Clawd on Desk.app/Contents/Resources/app.asar.unpacked/hooks/clawd-hook.js\" Stop",
             "timeout": 5,
