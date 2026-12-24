@@ -161,6 +161,8 @@ in
         # 書けない)ため、UI トグルが読む currentHost 値をここで書く。
         # trackpad.Clicking だけではこの値が 0 のままで有効にならない。
         ${asUser} defaults -currentHost write -g com.apple.mouse.tapBehavior -int 1
+        # デフォルトアプリ。nix-darwin に宣言的なオプションが無いため duti で LaunchServices に書く
+        ${asUser} ${lib.getExe pkgs.duti} -s com.lambdalisue.Arto net.daringfireball.markdown all
         # 再ログインせずに設定を反映する
         ${asUser} /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
         # メニューバー項目 (CustomUserPreferences の controlcenter 設定) を反映する
