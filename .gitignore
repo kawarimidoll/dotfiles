@@ -2,3 +2,6 @@ wallpapers/*
 !wallpapers/README.md
 # built by magiwa/build.sh
 magiwa/Magiwa.app
+# built by etc/make_azik_table.ts
+etc/romtable.txt
+etc/*-azik.tsv

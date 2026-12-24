@@ -263,3 +263,16 @@ writeFileSync(
     ...kanaemi.map(([k, j]) => `${escapeInput(k)}\t${j}`),
   ].join("\n") + "\n",
 );
+
+// Mozkey (Mozc fork) reads the same input<TAB>output<TAB>pending rows, but
+// its importer treats any line starting with `#` as a comment and has no
+// escape, so the `#` rule is dropped. Mozc already emits `#` as full-width.
+writeFileSync(
+  "mozkey-azik.tsv",
+  [
+    "# 変則 AZIK (etc/make_azik_table.ts)",
+    ...Object.entries(result)
+      .filter(([k]) => !k.startsWith("#"))
+      .map(([k, j]) => `${k}\t${j}`),
+  ].join("\n") + "\n",
+);
