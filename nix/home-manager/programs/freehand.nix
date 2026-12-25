@@ -27,6 +27,11 @@ let
       # 名前に KEY / SECRET / TOKEN を含む環境変数を、モデルが実行するコマンドに渡さない
       shell_environment_policy.ignore_default_excludes = false;
       hooks.pre_bash = [ "${guardHook}" ];
+      # persistent にしない: 常駐プロセスは作業ディレクトリで区別されず、別リポジトリの索引を返しうる
+      mcp_servers.fff = {
+        command = "fff-mcp";
+        args = [ "--no-update-check" ];
+      };
     }
   );
 in
