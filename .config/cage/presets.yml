@@ -43,6 +43,10 @@ presets:
       - "$HOME/.codex"
       - ".serena"
 
+  freehand:
+    allow:
+      - "$HOME/.freehand"
+
 auto-presets:
   - command: claude
     presets:
@@ -50,6 +54,12 @@ auto-presets:
       - git-enabled
       - npm
       - claude-code
+
+  - command: freehand
+    presets:
+      - base
+      - git-enabled
+      - freehand
 
   - command: git
     presets:

@@ -56,7 +56,7 @@ evaluate = true
 
 [[snippets]]
 trigger = "caha"
-snippet = "cage happy"
+snippet = "cage freehand"
 
 [[snippets]]
 name = "claude with caffeinate"
