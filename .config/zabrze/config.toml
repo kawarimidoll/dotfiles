@@ -59,6 +59,12 @@ trigger = "caha"
 snippet = "cage freehand"
 
 [[snippets]]
+trigger = "cagy"
+# 共有サーバーに接続すると、cage の外で起動したサーバーがコマンドを実行しうる
+# 既定の auto モードは agy 自身の sandbox-exec を使い、cage の中では入れ子になって全コマンドが失敗する
+snippet = "cage agy --no-server --mode accept-edits"
+
+[[snippets]]
 name = "claude with caffeinate"
 trigger = "cld"
 snippet = "caffeinate -i claude"

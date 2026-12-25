@@ -47,6 +47,10 @@ presets:
     allow:
       - "$HOME/.freehand"
 
+  antigravity:
+    allow:
+      - "$HOME/.gemini"
+
 auto-presets:
   - command: claude
     presets:
@@ -60,6 +64,12 @@ auto-presets:
       - base
       - git-enabled
       - freehand
+
+  - command: agy
+    presets:
+      - base
+      - git-enabled
+      - antigravity
 
   - command: git
     presets:
