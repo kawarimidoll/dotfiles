@@ -77,9 +77,10 @@ matcher = "Bash"
 regex = '(?m)(^|[;&|(]\s*)curl\b'
 message = "Use of 'curl' is prohibited. Use 'ax' instead. Run 'ax agent-context' first to learn its usage."
 
+# Spells out "the word before push is not stash" because the regex engine has no lookaround.
 [[rules]]
 matcher = "Bash"
-regex = '\bgit\b[^;|&\n]*\bpush\b'
+regex = '''\bgit(\b[^;|&\n]*([^h\s]|[^s]h|[^a]sh|[^t]ash|[^s]tash|\Sstash))?\s+["']?push\b'''
 message = "Use of 'git push' is prohibited. Ask the user to execute it."
 
 [[rules]]
@@ -109,10 +110,10 @@ message = "Use of 'git stash drop/clear' is prohibited. Ask the user to execute 
 
 [[rules]]
 matcher = "Bash"
-regex = '(?m)(^|[;&|(]\s*)(env|printenv|export)\b'
-message = "Accessing environment variables is prohibited. Ask the user to check or set environment variables."
+regex = '(?m)(^|[;&|(]\s*)(env|printenv)\b'
+message = "Accessing environment variables is prohibited. Ask the user to check environment variables."
 
 [[rules]]
 matcher = "Bash"
-regex = '(?i)\bDROP\s+(TABLE|DATABASE)\b|(?i)\bTRUNCATE\b'
+regex = '(?i)\bDROP\s+(TABLE|DATABASE)\b|(?i)\bTRUNCATE\s+TABLE\b'
 message = "Destructive SQL (DROP/TRUNCATE) is prohibited. Ask the user to execute it."
