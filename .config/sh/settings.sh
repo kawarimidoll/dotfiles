@@ -362,8 +362,4 @@ zmf() {
   [[ -n "$name" ]] && zmx attach "$name"
 }
 
-# cage サンドボックス下で claude を起動する際に注入する注意文 (cala で使用)。
-# write 制限を「自分では直せない境界」と認識させ、無駄な回避・リトライを防ぐ。
-__CAGE_SANDBOX_NOTE="You are running under the cage macOS sandbox: file writes are allowed only in the project directory, caches, and temp dirs. A write denial outside those is expected — do not retry with sudo/chmod or try to work around the sandbox; work within the writable paths."
-
 PATH="${DOT_DIR}/bin:${PATH}"

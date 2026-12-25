@@ -48,6 +48,10 @@
 - `coreutils` is uutils (GNU-style), not BSD/macOS. BSD-only flags fail.
   - Use `stat -c '%a %U %n'` (BSD `stat -f '%Sf...'` fails).
   - Do not pass BSD-only flags to `ls` (e.g. `-O`).
+- `IN_CAGE=1` means the cage macOS sandbox: writes succeed only in the project
+  directory, caches, temp dirs, and the agent's own state directory. Expect
+  `Operation not permitted` elsewhere. Do not retry with sudo/chmod or work
+  around it; stay in the writable paths, or ask the user to run the command.
 
 ## Shell commands
 
