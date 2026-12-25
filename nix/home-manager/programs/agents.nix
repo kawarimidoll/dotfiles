@@ -8,4 +8,5 @@ in
   # Claude Code だけに向けた指示は .config/claude/rules/ に置く。
   home.file.".freehand/AGENTS.md".source = instructions;
   home.file.".codex/AGENTS.md".source = instructions;
+  home.file.".gemini/AGENTS.md".source = instructions;
 }
