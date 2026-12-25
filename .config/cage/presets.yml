@@ -21,55 +21,30 @@ presets:
     allow-git: true
     allow-keychain: true # macOS only
 
-  claude-code:
+  # エージェント同士で呼び出し合うため、状態ディレクトリへの書き込みは全員に許可する
+  agents:
     allow:
       - "$CLAUDE_CONFIG_DIR"
+      - "$HOME/.codex"
+      - "$HOME/.freehand"
+      - "$HOME/.gemini"
       - "$HOME/.serena"
       - "$HOME/.agent-browser"
       - "$HOME/.agent-desktop"
       - "$HOME/.browser-profile"
-      - "$HOME/.codex"
       - "$HOME/.docker"
       - "$HOME/.local/state/sprout/"
       - "$HOME/.local/state/terminal-browser-80cd2df1/"
       - "$HOME/.local/state/zmx/"
       - ".serena"
 
-  codex:
-    allow:
-      - "$HOME/.serena"
-      - "$HOME/.agent-browser"
-      - "$HOME/.browser-profile"
-      - "$HOME/.codex"
-      - ".serena"
-
-  freehand:
-    allow:
-      - "$HOME/.freehand"
-
-  antigravity:
-    allow:
-      - "$HOME/.gemini"
-
 auto-presets:
-  - command: claude
+  - command-pattern: ^(claude|codex|freehand|agy)$
     presets:
       - base
       - git-enabled
       - npm
-      - claude-code
-
-  - command: freehand
-    presets:
-      - base
-      - git-enabled
-      - freehand
-
-  - command: agy
-    presets:
-      - base
-      - git-enabled
-      - antigravity
+      - agents
 
   - command: git
     presets:
