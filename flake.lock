@@ -198,11 +198,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798090734,
-        "narHash": "sha256-BPlUz3BhbvTGQeC+hXgdDtIvOX6IKjmaHoc1VRvL2is=",
+        "lastModified": 1798163182,
+        "narHash": "sha256-JWsOw3kCg7hTKiiwXJ9e46e2sODoQ3MGzkwSSVr/RKQ=",
         "owner": "felis-terminal",
         "repo": "felis",
-        "rev": "a933bc9ec43b5110c431e053a11e1075a2c02739",
+        "rev": "c5530aa520ed6c224ae4c017cbc34de27d7c60c8",
         "type": "github"
       },
       "original": {
@@ -516,11 +516,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798149369,
-        "narHash": "sha256-aMycs17/2W8GTkR8q7hWBm6P1OlanuY70cT1k5w3200=",
+        "lastModified": 1798158634,
+        "narHash": "sha256-pAVkpxn3ZdKt3KFSZd7MgCzDd4TxB07Z89dndggVj3o=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "a801b8e6d7c0dfaa6de3c24a15f28f666bb98f69",
+        "rev": "e160667e5cdde7c735a8b901c4c90cd13f869b4a",
         "type": "github"
       },
       "original": {
@@ -778,11 +778,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798123536,
-        "narHash": "sha256-pJJ2UqxVyfLxYWN+Oxe4QgvOD4E4k95qu1xjO1RtC44=",
+        "lastModified": 1798166784,
+        "narHash": "sha256-GmjbGDneE9O7Q+ZNKrtzfW4NJAFfRLnxyqwH8QtXeRA=",
         "owner": "kawarimidoll",
         "repo": "nur-packages",
-        "rev": "cc2ed34f09a2c87c3c3f8fbd855565b2a991ffb9",
+        "rev": "ad0b4090952f4bf2046c1a232038bc820386a666",
         "type": "github"
       },
       "original": {
