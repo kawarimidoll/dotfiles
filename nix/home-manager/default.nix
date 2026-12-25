@@ -86,6 +86,7 @@ in
 
         nur.fff-mcp
         nur.flow
+        nur.freehand
         nur.ghost
         nur.jsmigemo
         nur.kakehashi
