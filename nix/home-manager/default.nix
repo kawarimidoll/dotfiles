@@ -317,6 +317,7 @@ in
     ./programs/bat.nix
     ./programs/direnv.nix
     ./programs/eza.nix
+    ./programs/freehand.nix
     ./programs/fzf.nix
     ./programs/gh.nix
     ./programs/nnn.nix
