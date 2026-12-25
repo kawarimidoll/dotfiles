@@ -313,6 +313,7 @@ in
   imports = [
     inputs.felis.homeManagerModules.felis
     inputs.nix-index-database.homeModules.nix-index
+    ./programs/agents.nix
     ./programs/bash.nix
     ./programs/bat.nix
     ./programs/direnv.nix
