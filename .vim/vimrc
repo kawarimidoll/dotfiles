@@ -821,12 +821,48 @@ augroup vimrc
   set fillchars+=stl:─,stlnc:─
   set laststatus=0
 
-  let g:color_schemes = &background == "dark"
-        \ ? ['slate', 'habamax', 'lunaperche', 'sorbet', 'murphy', 'retrobox', 'wildcharm', 'zaibatsu']
-        \ : ['shine', 'morning', 'default', 'delek', 'peachpuff', 'zellner']
-  autocmd Filetype * ++once
-        \ execute 'colorscheme' mi#utils#pick_one(g:color_schemes)
-        \ | doautocmd ColorScheme
+  function! s:pick_colorscheme() abort
+    let bg = &background
+    execute 'colorscheme' mi#utils#pick_one(bg == 'dark'
+          \ ? ['slate', 'habamax', 'lunaperche', 'sorbet', 'murphy', 'retrobox', 'wildcharm', 'zaibatsu']
+          \ : ['shine', 'morning', 'default', 'delek', 'peachpuff', 'zellner'])
+    if &background != bg
+      " the 'default' colorscheme runs `set bg&`, whose guess can be wrong
+      let name = g:colors_name
+      unlet g:colors_name
+      let &background = bg
+      let g:colors_name = name
+    endif
+    doautocmd ColorScheme
+  endfunction
+  " 'background' is only known once the terminal answers t_RB, which arrives after
+  " vimrc and the first Filetype.
+  autocmd TermResponseAll background ++once call s:pick_colorscheme()
+  " for terminals that never answer t_RB
+  autocmd VimEnter * ++once call timer_start(500,
+        \ {-> exists('g:colors_name') ? 0 : s:pick_colorscheme()})
+
+  " follow light/dark changes while running (DEC mode 2031)
+  " https://contour-terminal.org/vt-extensions/color-palette-update-notifications/
+  function! s:follow_background(bg) abort
+    if &background != a:bg
+      " otherwise setting 'background' reloads the current colorscheme
+      unlet! g:colors_name
+      let &background = a:bg
+      call s:pick_colorscheme()
+    endif
+  endfunction
+  let &t_TI ..= "\e[?2031h"
+  let &t_TE ..= "\e[?2031l"
+  " Vim does not parse the notification, so receive it as an unused key.
+  " Mapping the raw sequence instead would delay <Esc> by 'timeoutlen'.
+  execute "set <F36>=\e[?997;1n"
+  execute "set <F37>=\e[?997;2n"
+  for s:map in ['noremap', 'noremap!', 'tnoremap']
+    execute s:map '<F36> <Cmd>call <SID>follow_background("dark")<CR>'
+    execute s:map '<F37> <Cmd>call <SID>follow_background("light")<CR>'
+  endfor
+
   autocmd Filetype typescript,typescriptreact,javascript,javascriptreact,markdown,json,jsonc,css,scss,sass,less,html,yml,yaml
         \  let b:fmt_cmd = $'deno fmt --ext {expand("%:e")} -'
   autocmd Filetype svelte,vue,astro
